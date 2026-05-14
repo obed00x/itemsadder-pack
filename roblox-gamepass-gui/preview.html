@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamepass Shop GUI - Vista Previa</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: #fff;
+  }
+  .roblox-viewport {
+    width: 900px; height: 550px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .toggle-btn {
+    position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
+    background: #55aaff; color: #fff; border: none; border-radius: 8px;
+    padding: 10px 22px; font-weight: 700; font-size: 14px; cursor: pointer;
+    border: 1.5px solid #3c82dc; transition: all 0.15s;
+    z-index: 10;
+  }
+  .toggle-btn:hover { background: #6ebeff; }
+  .shop-frame {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    width: 500px; background: rgb(20,20,30); border-radius: 12px;
+    border: 1.5px solid rgb(60,60,90); overflow: hidden;
+    animation: popIn 0.35s cubic-bezier(0.22,1,0.36,1);
+  }
+  @keyframes popIn { from { transform: translate(-50%,-50%) scale(0); opacity: 0; } to { transform: translate(-50%,-50%) scale(1); opacity: 1; } }
+  .header {
+    background: rgb(30,30,50); padding: 14px 15px; display: flex;
+    align-items: center; justify-content: space-between;
+  }
+  .header h2 { font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
+  .close-btn {
+    width: 32px; height: 32px; background: #dc3c3c; border: none;
+    border-radius: 6px; color: #fff; font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: background 0.15s; display: flex;
+    align-items: center; justify-content: center;
+  }
+  .close-btn:hover { background: #ff5050; }
+  .card-list { padding: 15px; display: flex; flex-direction: column; gap: 10px; max-height: 370px; overflow-y: auto; }
+  .card-list::-webkit-scrollbar { width: 4px; }
+  .card-list::-webkit-scrollbar-thumb { background: #55aaff; border-radius: 4px; }
+  .card {
+    background: rgb(35,35,55); border-radius: 8px; padding: 12px;
+    display: flex; align-items: center; gap: 14px; transition: background 0.15s;
+  }
+  .card:hover { background: rgb(45,45,70); }
+  .card-icon {
+    width: 46px; height: 46px; background: rgb(50,50,75);
+    border-radius: 6px; display: flex; align-items: center;
+    justify-content: center; font-size: 22px; flex-shrink: 0;
+  }
+  .card-info { flex: 1; }
+  .card-info .name { font-weight: 700; font-size: 14px; }
+  .card-info .price { color: rgb(180,180,200); font-size: 12px; margin-top: 3px; }
+  .buy-btn {
+    padding: 8px 20px; border: none; border-radius: 6px;
+    font-weight: 700; font-size: 13px; color: #fff; cursor: pointer;
+    transition: background 0.15s; flex-shrink: 0;
+  }
+  .buy-btn.buy { background: #55aaff; }
+  .buy-btn.buy:hover { background: #6ebeff; }
+  .buy-btn.owned { background: #32b450; cursor: default; }
+  .watermark {
+    position: absolute; bottom: 10px; right: 15px;
+    font-size: 11px; color: rgba(255,255,255,0.2);
+  }
+</style>
+</head>
+<body>
+<div class="roblox-viewport">
+  <button class="toggle-btn" id="toggle">🛒 Tienda</button>
+  <div class="shop-frame" id="shop">
+    <div class="header">
+      <h2>🛒&nbsp; TIENDA DE GAMEPASSES</h2>
+      <button class="close-btn" id="closeBtn">✕</button>
+    </div>
+    <div class="card-list">
+      <div class="card">
+        <div class="card-icon">👑</div>
+        <div class="card-info"><div class="name">VIP</div><div class="price">49 R$</div></div>
+        <button class="buy-btn buy">Comprar</button>
+      </div>
+      <div class="card">
+        <div class="card-icon">💰</div>
+        <div class="card-info"><div class="name">2x Coins</div><div class="price">99 R$</div></div>
+        <button class="buy-btn buy">Comprar</button>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <div class="card-info"><div class="name">Speed Boost</div><div class="price">29 R$</div></div>
+        <button class="buy-btn owned">✓ Obtenido</button>
+      </div>
+      <div class="card">
+        <div class="card-icon">📻</div>
+        <div class="card-info"><div class="name">Radio</div><div class="price">149 R$</div></div>
+        <button class="buy-btn buy">Comprar</button>
+      </div>
+      <div class="card">
+        <div class="card-icon">🎒</div>
+        <div class="card-info"><div class="name">Extra Inventory</div><div class="price">79 R$</div></div>
+        <button class="buy-btn buy">Comprar</button>
+      </div>
+    </div>
+  </div>
+  <div class="watermark">GamepassShopGui.lua — Vista Previa</div>
+</div>
+<script>
+  const shop = document.getElementById('shop');
+  const toggle = document.getElementById('toggle');
+  const closeBtn = document.getElementById('closeBtn');
+  let open = true;
+  function toggleShop() {
+    open = !open;
+    shop.style.display = open ? '' : 'none';
+    toggle.textContent = open ? '✕ Cerrar' : '🛒 Tienda';
+  }
+  toggle.addEventListener('click', toggleShop);
+  closeBtn.addEventListener('click', () => { open = true; toggleShop(); });
+  document.querySelectorAll('.buy-btn.buy').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = '✓ Obtenido';
+      this.classList.remove('buy');
+      this.classList.add('owned');
+    });
+  });
+</script>
+</body>
+</html>
